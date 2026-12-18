@@ -1,0 +1,26 @@
+<!-- archivo nuevo -->
+<!-- Una página que llama a /health y muestra "conectado" o "sin conexión". -->
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Generador de metadatos DCAT-AP</title>
+</head>
+<body>
+  <h1>Generador de metadatos DCAT-AP</h1>
+  <p>Estado del back: <strong id="estado">comprobando...</strong></p>
+
+  <script>
+    // Pide al back su ruta /health y muestra la respuesta
+    fetch("http://localhost:8000/health")
+      .then(respuesta => respuesta.json())
+      .then(datos => {
+        document.getElementById("estado").textContent = "conectado (" + datos.status + ")";
+      })
+      .catch(() => {
+        document.getElementById("estado").textContent = "sin conexión";
+      });
+  </script>
+</body>
+</html>
